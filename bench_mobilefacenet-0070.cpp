@@ -40,22 +40,12 @@
 const char * text_file="../models/mobilefacenet-0070.prototxt";
 const char * model_file="../models/mobilefacenet-0070.caffemodel";
 const char * image_file="../tests/images/cat.jpg";
-const char * label_file="../models/synset_words.txt";
 
 const float channel_mean[3]={104.007, 116.669, 122.679};
 
 using namespace TEngine;
 
 int repeat_count=100;
-
-void LoadLabelFile(std::vector<std::string>& result, const char * fname)
-{
-   std::ifstream labels(fname);
-
-   std::string line;
-   while (std::getline(labels, line))
-      result.push_back(line);
-}
 
 void get_input_data_ssd(std::string& image_file, float* input_data, int img_h,  int img_w)
 {
@@ -224,16 +214,11 @@ int main(int argc, char * argv[])
 
    std::vector<int> top_N=Argmax(result,5);
 
-   std::vector<std::string> labels;
-
-   LoadLabelFile(labels,label_file);
-
    for(unsigned int i=0;i<top_N.size();i++)
    {
        int idx=top_N[i];
 
-       std::cout<<std::fixed << std::setprecision(4)<<result[idx]<<" - \"";
-       std::cout<< labels[idx]<<"\"\n";
+       std::cout<<std::fixed << std::setprecision(4)<<result[idx]<<" - feature "<<idx<<"\n";
    }
  
    postrun_graph(graph);  
